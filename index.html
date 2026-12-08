@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eye &amp; I Studios — Recording, Mixing &amp; Mastering</title>
+<title>Studio Flow — Artist Packages: Record, Mix, Master &amp; Release</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%231B1A1C'/%3E%3Ccircle cx='50' cy='50' r='36' fill='none' stroke='%23F0ECE4' stroke-width='6'/%3E%3Cpath d='M14 51 C21 39,26 31,32 31 C40 31,44 41,50 50 C56 59,60 69,68 69 C74 69,79 61,86 49' fill='none' stroke='%23FF5E1F' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,10 +14,10 @@
     --bg-panel: #1B191C;
     --bg-panel-2: #221F23;
     --line: #35313696;
-    --text: #EDE7DD;
+    --text: #F0ECE4;
     --text-dim: #9C948A;
-    --amber: #E0942C;
-    --amber-dim: #9C6A22;
+    --amber: #FF5E1F;
+    --amber-dim: #A33D14;
     --red: #E4572E;
     --green: #7FA65C;
   }
@@ -47,7 +48,9 @@
     border-bottom:1px solid var(--line);
   }
   nav .wrap{display:flex; align-items:center; justify-content:space-between; padding-top:16px; padding-bottom:16px;}
-  .brand{font-family:'Oswald',sans-serif; font-weight:700; font-size:1.1rem; letter-spacing:0.06em;}
+  .brand{font-family:'Inter',sans-serif; font-weight:600; font-size:1.25rem; letter-spacing:-0.01em; display:flex; align-items:center; gap:10px; text-transform:lowercase;}
+  .brand .logo-mark{flex-shrink:0;}
+  .foot-logo{display:flex; align-items:center; justify-content:center; gap:12px; font-family:'Inter',sans-serif; font-weight:600; font-size:1.6rem; letter-spacing:-0.01em; margin-top:40px;}
   .brand span{color:var(--amber);}
   .navlinks{display:flex; gap:28px; font-size:0.85rem; letter-spacing:0.04em; text-transform:uppercase;}
   .navlinks a{color:var(--text-dim); transition:color .2s;}
@@ -86,7 +89,7 @@
     transition:transform .15s, background .15s;
     border:none; cursor:pointer; display:inline-block;
   }
-  .btn-primary:hover{transform:translateY(-1px); background:#F0A94A;}
+  .btn-primary:hover{transform:translateY(-1px); background:#FF7A45;}
   .btn-ghost{
     border:1px solid var(--line); color:var(--text); padding:14px 26px; border-radius:2px;
     font-weight:500; font-size:0.9rem; letter-spacing:0.03em; text-transform:uppercase;
@@ -160,7 +163,7 @@
   .section-desc{color:var(--text-dim); max-width:60ch; margin-bottom:44px;}
 
   /* ---------- HOW IT WORKS ---------- */
-  .process{display:grid; grid-template-columns:repeat(4,1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  .process{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
   @media (max-width:800px){ .process{grid-template-columns:1fr 1fr;} }
   .process-step{background:var(--bg-panel); padding:26px 22px; position:relative;}
   .process-step .app-icon{
@@ -220,7 +223,66 @@
   .offpeak h4{font-size:0.95rem; margin-bottom:4px;}
   .offpeak p{font-size:0.85rem; color:var(--text-dim);}
 
+  /* ---------- ARTIST PACKAGES (tiers + VSL slots) ---------- */
+  .tier-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media (max-width:1000px){ .tier-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .tier-grid{grid-template-columns:1fr;} }
+  .tier-card{background:var(--bg-panel); border:1px solid var(--line); border-radius:4px; padding:18px; display:flex; flex-direction:column;}
+  .tier-card.featured{border-color:var(--amber);}
+  .vsl-slot{
+    aspect-ratio:9/16; width:100%; max-width:300px; margin:0 auto 18px;
+    background:var(--bg-panel-2); border:1px dashed var(--amber-dim); border-radius:4px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    color:var(--text-dim); font-family:'JetBrains Mono',monospace; font-size:0.72rem; text-align:center; padding:12px;
+    text-transform:uppercase; letter-spacing:0.06em; overflow:hidden;
+  }
+  .vsl-play{width:52px; height:52px; border-radius:50%; border:2px solid var(--amber); display:flex; align-items:center; justify-content:center; color:var(--amber); font-size:1.1rem; padding-left:4px;}
+  .tier-name{font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--amber); letter-spacing:0.12em; text-transform:uppercase;}
+  .tier-price{font-family:'JetBrains Mono',monospace; font-size:2rem; color:var(--text); margin:4px 0 2px;}
+  .tier-card h3{font-size:1.1rem; margin-bottom:6px;}
+  .tier-tag{font-size:0.85rem; color:var(--text-dim); font-style:italic; margin-bottom:14px;}
+  .tier-list{list-style:none; font-size:0.86rem; margin-bottom:14px;}
+  .tier-list li{padding:7px 0 7px 20px; border-top:1px solid var(--line); position:relative;}
+  .tier-list li:first-child{border-top:none;}
+  .tier-list li::before{content:'✓'; position:absolute; left:0; color:var(--amber); font-weight:700;}
+  .tier-release{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--green); margin-bottom:12px;}
+  .tier-extra{font-size:0.8rem; color:var(--text-dim); margin-bottom:16px;}
+  .tier-extra a{color:var(--amber); text-decoration:underline;}
+  .tier-card .btn-primary, .tier-card .btn-ghost{margin-top:auto; text-align:center; display:block;}
+  .addon-head{margin:40px 0 16px;}
+  .addon-head h3{font-size:1.3rem;}
+  .addon-head p{color:var(--text-dim); font-size:0.9rem;}
+  .addon-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  @media (max-width:800px){ .addon-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .addon-grid{grid-template-columns:1fr;} }
+  .addon{background:var(--bg-panel); padding:20px 22px;}
+  .addon-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:6px;}
+  .addon h4{font-family:'Oswald',sans-serif; text-transform:uppercase; font-size:1rem; letter-spacing:0.02em;}
+  .addon .addon-price{font-family:'JetBrains Mono',monospace; color:var(--amber); font-size:0.95rem; white-space:nowrap;}
+  .addon .addon-price.ask{color:var(--text-dim); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em;}
+  .addon p{font-size:0.85rem; color:var(--text-dim);}
+  .promise-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden; margin-bottom:32px;}
+  @media (max-width:800px){ .promise-grid{grid-template-columns:1fr;} }
+  .promise-grid .process-step h3{font-size:1rem; margin-bottom:8px;}
+
+  /* ---------- VIDEO + CALENDAR SPLIT ---------- */
+  .split{display:grid; grid-template-columns:300px 1fr; gap:32px; align-items:start;}
+  @media (max-width:800px){ .split{grid-template-columns:1fr;} }
+  .split .vsl-slot{margin:0 auto;}
+  .split-copy p{color:var(--text-dim); margin-bottom:18px; max-width:60ch;}
+  .split-copy h3{font-size:1.5rem; margin-bottom:10px;}
+  .resp-note{font-family:'JetBrains Mono',monospace; font-size:0.78rem; color:var(--text-dim); margin:10px 0 22px;}
+  .or-book{font-family:'JetBrains Mono',monospace; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); margin-bottom:10px;}
+
   /* ---------- BOOK / CALENDAR ---------- */
+  .book-vsl{
+    aspect-ratio:16/9; width:100%; max-width:760px; margin:0 auto 28px;
+    background:var(--bg-panel-2); border:1px dashed var(--amber-dim); border-radius:4px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+    color:var(--text-dim); font-family:'JetBrains Mono',monospace; font-size:0.78rem;
+    text-transform:uppercase; letter-spacing:0.06em; text-align:center; overflow:hidden;
+  }
+  .book-vsl .vsl-play{width:64px; height:64px; font-size:1.3rem;}
   .calendar-wrap{
     background:var(--bg-panel);
     border:1px solid var(--line);
@@ -303,8 +365,9 @@
   }
 
   /* ---------- ENGINEERS ---------- */
-  .engineers-grid{display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
-  @media (max-width:700px){ .engineers-grid{grid-template-columns:1fr;} }
+  .engineers-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--line); border:1px solid var(--line); border-radius:4px; overflow:hidden;}
+  @media (max-width:800px){ .engineers-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .engineers-grid{grid-template-columns:1fr;} }
   .engineer-card{background:var(--bg-panel); display:flex; flex-direction:column;}
   .engineer-photo{
     aspect-ratio:4/5; background:var(--bg-panel-2); border-bottom:1px solid var(--line);
@@ -344,16 +407,14 @@
 
 <nav>
   <div class="wrap">
-    <div class="brand">EYE <span>&amp;</span> I STUDIOS</div>
+    <a href="#" class="brand"><svg class="logo-mark" width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#F0ECE4" stroke-width="6"/><path d="M5 51 C14 36,20 26,28 26 C37 26,43 38,50 50 C57 62,63 74,72 74 C80 74,86 64,95 49" fill="none" stroke="#FF5E1F" stroke-width="6.5" stroke-linecap="round"/></svg>studio flow</a>
     <div class="navlinks">
-      <a href="#process">Process</a>
+      <a href="#flowstate">Flowstate</a>
+      <a href="#book">Book</a>
       <a href="#gallery">Studio</a>
       <a href="#clientele">Clients</a>
       <a href="#music">Music</a>
-      <a href="#rates">Rates</a>
-      <a href="#book">Book</a>
-      <a href="#packages">Membership</a>
-      <a href="#time-collapse">Flagship</a>
+      <a href="#time-collapse">Time Collapse</a>
     </div>
     <a href="sms:+13213641237" class="nav-cta">Text to Book</a>
   </div>
@@ -362,12 +423,12 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow"><span class="rec-dot"></span> Flowstate Studio Sessions — booking now</div>
-      <h1 class="headline">Your song done <span class="accent">right</span> — the first time.</h1>
-      <p class="sub">One booth, one engineer, no guesswork. You watch every move on the Pro Tools screen, so you know exactly what you're getting before you leave.</p>
+      <div class="eyebrow"><span class="rec-dot"></span> Booking now — Palm Bay, FL</div>
+      <h1 class="headline">Stay in the <span class="accent">flow.</span></h1>
+      <p class="sub">You have fun and make music. We handle the rest. Book studio time by the hour, or lock in with us on a Time Collapse project.</p>
       <div class="hero-ctas">
         <a href="sms:+13213641237" class="btn-primary">Text 321-364-1237</a>
-        <a href="#rates" class="btn-ghost">See Rates &amp; Packages</a>
+        <a href="#time-collapse" class="btn-ghost">Time Collapse</a>
       </div>
     </div>
     <div class="meter-panel">
@@ -404,32 +465,86 @@
   </div>
 </div>
 
-<section id="process">
+<section id="flowstate">
   <div class="wrap">
-    <div class="section-tag">How it works</div>
-    <h2 class="section-title">No surprises. That's the whole point.</h2>
-    <p class="section-desc">Most people who hesitate to book aren't worried about price — they're worried about walking out with something that doesn't sound right. Here's exactly what happens.</p>
-    <div class="process">
-      <div class="process-step">
-        <div class="num">STEP 1</div>
-        <h3>Text to book</h3>
-        <p>Tell me the vibe, send a reference if you've got one. We lock a time that works.</p>
+    <div class="section-tag">Membership</div>
+    <h2 class="section-title">Flowstate Access</h2>
+    <p class="section-desc">Lock in a weekly time, stay in the booth, and build your catalog.</p>
+
+    <div style="max-width:360px; margin:0 auto 44px; border-radius:4px; overflow:hidden; border:1px solid var(--line);">
+      <script src="https://fast.wistia.com/player.js" async></script>
+      <script src="https://fast.wistia.com/embed/944tdl0nwa.js" async type="module"></script>
+      <style>wistia-player[media-id='944tdl0nwa']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/944tdl0nwa/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style>
+      <wistia-player media-id="944tdl0nwa" aspect="0.5625"></wistia-player>
+    </div>
+
+    <div class="rate-card" style="max-width:520px; margin:0 auto;">
+      <span class="badge-best">Select Artists Only — Limited Spots</span>
+      <div class="rate-label">Monthly Membership</div>
+      <h3>Flowstate Access</h3>
+      <div class="rate-price">$197<span class="unit"> /month</span></div>
+      <ul class="rate-list" style="margin-top:12px;">
+        <li>Engineer fee <span class="p">$20/hr</span></li>
+        <li>Sessions per month <span class="p">Unlimited</span></li>
+        <li>Students <span class="p">$119/mo · text to confirm</span></li>
+      </ul>
+      <a href="sms:+13213641237" class="btn-primary" style="width:100%; text-align:center; display:block; margin-top:22px;">Text to Ask About Flowstate</a>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap">
+    <div class="section-tag">Schedule a Session</div>
+    <h2 class="section-title">Book Your Time</h2>
+    <p class="availability-note"><strong>Studio time: $50/hr</strong> · engineer included · 2-hour minimum. Pick your time below, or text or call 321-364-1237.</p>
+    <div class="calendar-wrap">
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/booking/7RYqzvgFg0QXNYW8CeTl"
+        style="width:100%;border:none;overflow:hidden;min-height:640px;"
+        scrolling="no"
+        id="7RYqzvgFg0QXNYW8CeTl_1789071973745">
+      </iframe>
+    </div>
+    <div class="mini-trust">
+      <span class="mini-stars">★★★★★</span>
+      <span class="mini-score">5.0 on Google</span>
+      <span class="mini-quote">"Great time! Lit vibes, professional!" <span class="author">— Deontae Royal</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="time-collapse">
+  <div class="wrap">
+    <div class="section-tag">Flagship</div>
+    <h2 class="section-title">Time Collapse</h2>
+    <div class="split">
+      <div>
+        <div class="vsl-slot">
+          <!-- VSL PLACEHOLDER: Time Collapse video (vertical 9:16). Replace this whole <div class="vsl-slot"> with your Wistia embed. -->
+          <div class="vsl-play">&#9654;</div>
+          <div>Time Collapse video<br>coming soon</div>
+        </div>
       </div>
-      <div class="process-step">
-        <div class="num">STEP 2</div>
-        <h3>Track live on screen</h3>
-        <p>The booth TV mirrors my Pro Tools screen. You hear and see every decision in real time.</p>
-      </div>
-      <div class="process-step">
-        <div class="num">STEP 3</div>
-        <h3>Rough bounce before you leave</h3>
-        <p>You get a preview before the session ends — no leaving unsure what you paid for.</p>
-      </div>
-      <div class="process-step">
-        <div class="app-icon"><img src="images/untitled-app.jpg" alt="Untitled app"></div>
-        <div class="num">STEP 4</div>
-        <h3>Your files, ready to go</h3>
-        <p>We integrate with the Untitled app — your session gets its own project named after you, so every song lives in one place. Stream it, download it, or drop notes right on a specific track (even speed it up or slow it down right within the app.) I can see your notes, so I know exactly what to fix for the next session.</p>
+      <div class="split-copy">
+        <span class="badge-best">Limited spots · By application</span>
+        <h3>Months of work, done in days</h3>
+        <p>Recording, mixing, mastering and music videos, compressed into one focused stretch while you're still in the moment that inspired it. Me and my team lock in with you on your project from start to release.</p>
+        <p><strong style="color:var(--text);">Text or call to apply. It takes less than a minute.</strong></p>
+        <div class="contact-actions" style="justify-content:flex-start;">
+          <a href="sms:+13213641237" class="btn-primary">Text 321-364-1237</a>
+          <a href="tel:+13213641237" class="btn-ghost">Call Now</a>
+        </div>
+        <div class="resp-note">Avg. response time: &lt; 1 hour</div>
+        <div class="or-book">Or book studio time</div>
+        <div class="calendar-wrap">
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/booking/7RYqzvgFg0QXNYW8CeTl"
+        style="width:100%;border:none;overflow:hidden;min-height:640px;"
+        scrolling="no"
+        id="7RYqzvgFg0QXNYW8CeTl_timecollapse">
+      </iframe>
+    </div>
       </div>
     </div>
   </div>
@@ -515,61 +630,6 @@
   </div>
 </section>
 
-<section id="rates">
-  <div class="wrap">
-    <div class="section-tag">Rates</div>
-    <h2 class="section-title">Pricing</h2>
-    <p class="section-desc">No hidden fees. Pay for time in the booth, or send a session out for mix and master.</p>
-
-    <div class="rate-grid">
-      <div class="rate-card">
-        <div class="rate-label">Studio Time</div>
-        <h3>Recording Session</h3>
-        <div class="rate-price">$50<span class="unit"> /hr</span></div>
-        <div class="rate-note">Engineer included. 1-on-1 recommended, fits up to 3 extra guests.</div>
-        <ul class="rate-list">
-          <li>Standard booking <span class="p">$50/hr</span></li>
-          <li>2-hour minimum <span class="p">—</span></li>
-        </ul>
-      </div>
-      <div class="rate-card">
-        <div class="engineer-badge"><img src="images/lousho-engineer.jpg" alt="Lousho"></div>
-        <div class="rate-label">Post-Production</div>
-        <h3>Mixing &amp; Mastering</h3>
-        <div class="rate-price">$350<span class="unit"> /song</span></div>
-        <div class="rate-note">Mixing and mastering done by studio owner and engineer, Lousho — mentored directly by Ben Thomas, Grammy-nominated engineer for Lil Uzi Vert. Top 2% producer ranking on Muso.AI.</div>
-        <ul class="rate-list">
-          <li>Turnaround <span class="p">1-2 weeks</span></li>
-          <li>Mixing only <a href="https://buy.stripe.com/eVq7sLe5WbJrelq47t2ZO17" target="_blank" rel="noopener" class="p">$250</a></li>
-          <li>Mastering only <a href="https://buy.stripe.com/eVq5kDbXOdRzfpucDZ2ZO18" target="_blank" rel="noopener" class="p">$100</a></li>
-          <li>Mix + Master bundle <a href="https://buy.stripe.com/14A7sL3ri3cVelq7jF2ZO19" target="_blank" rel="noopener" class="p">$350</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="book">
-  <div class="wrap">
-    <div class="section-tag">Schedule a Session</div>
-    <h2 class="section-title">Book Your Time</h2>
-    <p class="availability-note"><strong>2-hour minimum.</strong> Engineers available daily 12pm–2am ET. Have questions? Need a different time window? Text us at 321-364-1237.</p>
-    <div class="calendar-wrap">
-      <iframe
-        src="https://api.leadconnectorhq.com/widget/booking/7RYqzvgFg0QXNYW8CeTl"
-        style="width:100%;border:none;overflow:hidden;"
-        scrolling="no"
-        id="7RYqzvgFg0QXNYW8CeTl_1789071973745">
-      </iframe>
-    </div>
-    <div class="mini-trust">
-      <span class="mini-stars">★★★★★</span>
-      <span class="mini-score">5.0 on Google</span>
-      <span class="mini-quote">"Great time! Lit vibes, professional!" <span class="author">— Deontae Royal</span></span>
-    </div>
-  </div>
-</section>
-
 <section id="engineers">
   <div class="wrap">
     <div class="section-tag">The Team</div>
@@ -599,66 +659,35 @@
           <div class="engineer-mentor">Mentored by Lousho</div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="packages">
-  <div class="wrap">
-    <div class="section-tag">Membership</div>
-    <h2 class="section-title">Flowstate Access</h2>
-    <p class="section-desc">Every great artist I've worked with has one thing in common — they make a lot of music. Not one perfect song every few months, but volume: hundreds of songs to pick the hits from. The artists who stay stuck usually aren't lacking talent — they're stuck doing the math every time before they book, wondering if this session is "worth it." Flowstate Access removes that math completely. Book 4 hours in a month and you're basically already breaking even against paying hourly — $119 + 4 hours at $20/hr comes out to just about what 4 hours would've cost you anyway. Every hour after that is just $20, instead of $50. If you're someone who wants to lock in, stay in the booth, and actually build a catalog — this isn't a discount, it's a no-brainer.</p>
-
-    <div style="max-width:360px; margin:0 auto 44px; border-radius:4px; overflow:hidden; border:1px solid var(--line);">
-      <script src="https://fast.wistia.com/player.js" async></script>
-      <script src="https://fast.wistia.com/embed/944tdl0nwa.js" async type="module"></script>
-      <style>wistia-player[media-id='944tdl0nwa']:not(:defined) { background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/944tdl0nwa/swatch'); display: block; filter: blur(5px); padding-top:177.78%; }</style>
-      <wistia-player media-id="944tdl0nwa" aspect="0.5625"></wistia-player>
-    </div>
-
-    <div class="rate-card" style="max-width:520px;">
-      <span class="badge-best">Select Artists Only — Limited Spots</span>
-      <div class="rate-label">Monthly Membership</div>
-      <h3>Flowstate Access</h3>
-      <div class="rate-price">
-        Free<span class="unit"> for 30 days</span>
-      </div>
-      <div class="rate-note">Try the full Flowstate experience for a month on us. After your trial, it's just $119/mo <span style="text-decoration:line-through;">$200</span> — you only pay the engineer fee per hour you actually use.</div>
-      <ul class="rate-list">
-        <li>Trial period <span class="p">30 Days Free</span></li>
-        <li>Monthly access after trial <span class="p">$119 <span style="color:var(--text-dim); text-decoration:line-through; margin-left:4px;">$200</span></span></li>
-        <li>Engineer fee <span class="p">$20/hr</span></li>
-        <li>Sessions per month <span class="p">Unlimited</span></li>
-        <li>Session engineer <span class="p">AJ</span></li>
-      </ul>
-      <div style="margin-top:22px;">
-        <a href="sms:+13213641237" class="btn-primary" style="width:100%; text-align:center; display:block;">Text to Ask About Flowstate</a>
-        <div style="text-align:center; font-size:0.78rem; color:var(--text-dim); margin-top:10px; font-family:'JetBrains Mono',monospace;">Not open to everyone — we only bring in a select group of artists.</div>
-        <div style="text-align:center; font-size:0.78rem; color:var(--text-dim); margin-top:14px; padding-top:14px; border-top:1px solid var(--line);">Flowstate sessions are led by AJ, our studio engineer. Text <a href="sms:+13213641237" style="color:var(--amber); text-decoration:underline;">321-364-1237</a> with what you're working on and we'll let you know if it's a fit. If it is, we'll lock in a weekly day and time so you're booked in consistently.</div>
+      <div class="engineer-card">
+        <div class="engineer-photo">
+          <!-- REDRIN PHOTO: upload as images/redrin-engineer.jpg, then replace the placeholder line below with:
+               <img src="images/redrin-engineer.jpg" alt="Redrin"> -->
+          <div class="photo-placeholder">Redrin photo<br>coming soon</div>
+        </div>
+        <div class="engineer-info">
+          <div class="engineer-name">Redrin</div>
+          <div class="engineer-role">Engineer</div>
+          <div class="engineer-exp"><!-- add years of experience here --></div>
+          <div class="engineer-mentor">Mentored by Lousho</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="time-collapse">
+<section id="book-bottom">
   <div class="wrap">
-    <div class="section-tag">Flagship Offer</div>
-    <h2 class="section-title">Time Collapse Package</h2>
-    <p class="section-desc">The premium offer for artists who already have traction and a brand, and want to sharpen their sound at a eyeandistudios@gmail.com, in a short, intensive window.</p>
-
-    <div class="rate-card" style="max-width:600px; border-color:var(--amber);">
-      <span class="badge-best">Limited / By Application</span>
-      <div class="rate-label">Multi-Day Intensive</div>
-      <h3>Time Collapse Package</h3>
-      <div class="rate-note" style="font-size:1rem; color:var(--text); margin-bottom:20px;">Most artists spend months chasing a finished project — a session here, a mix revision there, a videographer who's booked out for weeks. By the time it's all done, the momentum's gone. This package compresses all of it — recording, mixing, mastering, and music videos — into one focused stretch of days. Months of work, done in days, while you're still in the moment that inspired it. This package is built for a select group of artists who are serious about moving <strong>FAST</strong>. If it's a good fit, we move forward from there.</div>
-      <ul class="rate-list">
-        <li>Studio intensive <span class="p">Multiple days, full dream team on-site</span></li>
-        <li>Documentation <span class="p">Session fully documented/streamed</span></li>
-        <li>Music videos <span class="p">Included, w/ extra videographers &amp; creative directors</span></li>
-      </ul>
-      <div style="margin-top:22px;">
-        <a href="https://calendly.com/eyeandistudios/artist-strategy-session" target="_blank" rel="noopener" class="btn-primary" style="width:100%; text-align:center; display:block;">Schedule a Free Artist Strategy Call</a>
-      </div>
+    <div class="section-tag">Schedule a Session</div>
+    <h2 class="section-title">Book Your Time</h2>
+    <p class="availability-note"><strong>Studio time: $50/hr</strong> · engineer included · 2-hour minimum.</p>
+    <div class="calendar-wrap">
+      <iframe
+        src="https://api.leadconnectorhq.com/widget/booking/7RYqzvgFg0QXNYW8CeTl"
+        style="width:100%;border:none;overflow:hidden;min-height:640px;"
+        scrolling="no"
+        id="7RYqzvgFg0QXNYW8CeTl_bottom">
+      </iframe>
     </div>
   </div>
 </section>
@@ -666,15 +695,17 @@
 <footer>
   <div class="wrap">
     <div class="contact-box">
-      <h2>Ready to book?</h2>
+      <h2>Text or call to book</h2>
       <p>Text preferred for the fastest response — tell me what you're working on and we'll find a time.</p>
       <div class="contact-phone">321-364-1237</div>
+      <div class="resp-note" style="margin-top:-14px;">Avg. response time: &lt; 1 hour</div>
       <div class="contact-actions">
         <a href="sms:+13213641237" class="btn-primary">Send a Text</a>
         <a href="tel:+13213641237" class="btn-ghost">Call Now</a>
       </div>
     </div>
-    <div class="foot-meta">EYE &amp; I STUDIOS — RECORDING / MIXING / MASTERING</div>
+    <div class="foot-logo"><svg class="logo-mark" width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="#F0ECE4" stroke-width="6"/><path d="M5 51 C14 36,20 26,28 26 C37 26,43 38,50 50 C57 62,63 74,72 74 C80 74,86 64,95 49" fill="none" stroke="#FF5E1F" stroke-width="6.5" stroke-linecap="round"/></svg>studio flow</div>
+    <div class="foot-meta">STUDIO FLOW — RECORDING / MIXING / MUSIC VIDEOS / ARTIST DEVELOPMENT</div>
     <div class="foot-legal"><a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms.html">Terms of Service</a></div>
   </div>
 </footer>
